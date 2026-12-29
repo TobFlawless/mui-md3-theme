@@ -1,0 +1,102 @@
+{
+    "name": "@tobflawless/mui-md3-theme",
+    "version": "1.3.3",
+    "description": "Material Design 3 & M3 Expressive theme, motion tokens, and interactive components for MUI v9",
+    "author": "Tobias Henrich <henrichtobias04@gmail.com>",
+    "license": "MIT",
+    "private": false,
+    "type": "module",
+    "packageManager": "pnpm@12.25.1",
+    "files": [
+        "dist"
+    ],
+    "main": "./dist/index.js",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "build": "tsc -p tsconfig.build.json",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
+    },
+    "dependencies": {
+        "@material/material-color-utilities": "^0.4.0"
+    },
+    "peerDependencies": {
+        "@emotion/react": "^11.14.0",
+        "@emotion/styled": "^11.14.0",
+        "@mui/material": "^9.0.0",
+        "@mui/x-date-pickers": "^9.0.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0"
+    },
+    "peerDependenciesMeta": {
+        "@mui/x-date-pickers": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@emotion/react": "11.14.0",
+        "@emotion/styled": "11.14.1",
+        "@eslint/eslintrc": "3.3.7",
+        "@eslint/js": "10.0.1",
+        "@mui/icons-material": "9.6.0",
+        "@mui/material": "9.6.0",
+        "@mui/x-date-pickers": "9.20.0",
+        "@storybook/addon-docs": "11.1.1",
+        "@storybook/react-vite": "11.1.1",
+        "@testing-library/jest-dom": "8.0.0",
+        "@testing-library/react": "16.3.3",
+        "@types/node": "26.6.12",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "@typescript-eslint/eslint-plugin": "8.77.0",
+        "@typescript-eslint/parser": "8.77.0",
+        "@vitejs/plugin-react": "6.4.0",
+        "date-fns": "4.4.0",
+        "eslint": "10.17.0",
+        "eslint-config-prettier": "10.2.0",
+        "eslint-plugin-prettier": "5.5.7",
+        "eslint-plugin-react": "7.37.5",
+        "globals": "17.15.1",
+        "jsdom": "31.3.0",
+        "prettier": "3.10.3",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "storybook": "11.1.1",
+        "typescript": "6.0.3",
+        "vite": "8.4.6",
+        "vitest": "5.1.2"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "homepage": "https://tobflawless.github.io/mui-md3-theme/",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/tobflawless/mui-md3-theme.git"
+    },
+    "bugs": {
+        "url": "https://github.com/tobflawless/mui-md3-theme/issues"
+    },
+    "keywords": [
+        "mui",
+        "material-ui",
+        "material-design-3",
+        "md3",
+        "m3-expressive",
+        "material-you",
+        "react",
+        "theme",
+        "storybook"
+    ]
+}
