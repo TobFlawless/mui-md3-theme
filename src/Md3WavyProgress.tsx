@@ -96,7 +96,14 @@ export function Md3WavyLinearProgress({
     const isDeterminate = value !== undefined;
     const clamped = isDeterminate ? Math.max(0, Math.min(100, value)) : 0;
     const valueRef = useRef(clamped);
-    valueRef.current = clamped;
+    // Draws the current value once; only set while reduced motion keeps the animation loop off
+    const redrawRef = useRef<(() => void) | null>(null);
+
+    // Must stay above the animation effect, which reads valueRef for its first frame
+    useEffect(() => {
+        valueRef.current = clamped;
+        redrawRef.current?.();
+    }, [clamped]);
 
     const strokeW = 4;
     const capPad = strokeW / 2;
@@ -188,7 +195,10 @@ export function Md3WavyLinearProgress({
 
         renderFrame(0);
         if (reduced) {
-            return;
+            redrawRef.current = () => renderFrame(0);
+            return () => {
+                redrawRef.current = null;
+            };
         }
 
         const tick = (now: number) => {

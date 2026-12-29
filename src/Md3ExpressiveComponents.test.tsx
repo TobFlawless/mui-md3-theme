@@ -210,6 +210,38 @@ describe('M3 Expressive components & theme overrides', () => {
         ).toHaveAttribute('aria-valuenow', '42');
     });
 
+    it('moves the determinate Md3WavyLinearProgress bar with prefers-reduced-motion', () => {
+        vi.stubGlobal('matchMedia', (query: string) => ({
+            matches: query === '(prefers-reduced-motion: reduce)',
+            media: query,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+        }));
+        try {
+            const theme = createMd3Theme({
+                mode: 'light',
+                primaryColor: '#093a80',
+            });
+            const ui = (value: number) => (
+                <ThemeProvider theme={theme}>
+                    <Md3WavyLinearProgress value={value} />
+                </ThemeProvider>
+            );
+            const { container, rerender } = render(ui(10));
+            const barPath = () =>
+                container.querySelector('path')?.getAttribute('d');
+            const before = barPath();
+            expect(before).toBeTruthy();
+
+            rerender(ui(90));
+            expect(barPath()).not.toBe(before);
+        } finally {
+            vi.unstubAllGlobals();
+        }
+    });
+
     it('handles typing, submit, clear, and docked results in Md3SearchBar', () => {
         const onSubmit = vi.fn();
 
