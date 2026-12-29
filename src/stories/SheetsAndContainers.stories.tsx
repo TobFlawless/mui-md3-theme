@@ -402,8 +402,8 @@ function SheetsAndContainersShowcase() {
                             items={[
                                 {
                                     id: '1',
-                                    title: 'Open Campus 2026',
-                                    subtitle: '420 registered guests',
+                                    title: 'Expressive Shapes',
+                                    subtitle: 'Adaptive corner morphing',
                                     content: (
                                         <Box
                                             sx={{

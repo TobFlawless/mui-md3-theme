@@ -198,7 +198,7 @@ function SampleMuiSurface({
                     <Avatar
                         sx={{ bgcolor: 'primary.main', width: 32, height: 32 }}
                     >
-                        TH
+                        JD
                     </Avatar>
                 </Stack>
 

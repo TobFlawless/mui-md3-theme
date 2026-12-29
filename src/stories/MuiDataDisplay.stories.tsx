@@ -225,7 +225,7 @@ function MuiDataDisplayShowcase() {
                             useFlexGap
                             sx={{ flexWrap: 'wrap', alignItems: 'center' }}
                         >
-                            <Avatar sx={{ bgcolor: 'primary.main' }}>TH</Avatar>
+                            <Avatar sx={{ bgcolor: 'primary.main' }}>JD</Avatar>
                             <Avatar sx={{ bgcolor: 'secondary.main' }}>
                                 AL
                             </Avatar>

@@ -31,11 +31,11 @@ import { useState } from 'react';
 import { Md3SearchBar } from '../index.js';
 
 const SEARCH_ITEMS = [
-    'Open Campus 2026',
-    'Akademische Feier',
-    'Company Talks',
-    'Seating Plan',
-    'Feedback Overview',
+    'Design System',
+    'Color Tokens',
+    'Navigation Rail',
+    'Button Variants',
+    'Motion Curves',
 ];
 
 function InputsAndPickersShowcase() {
@@ -61,7 +61,7 @@ function InputsAndPickersShowcase() {
                                 <TextField
                                     fullWidth
                                     label="Outlined TextField"
-                                    defaultValue="BA Rhein-Main"
+                                    defaultValue="Acme Studio"
                                     helperText="Helper text"
                                 />
                             </Grid>
@@ -159,7 +159,7 @@ function InputsAndPickersShowcase() {
                             <Md3SearchBar
                                 value={query}
                                 onChange={setQuery}
-                                placeholder="Search events, forms, or guests…"
+                                placeholder="Search components, tokens, or docs…"
                                 trailing={
                                     <Avatar
                                         sx={{
@@ -168,7 +168,7 @@ function InputsAndPickersShowcase() {
                                             fontSize: '0.8125rem',
                                         }}
                                     >
-                                        TH
+                                        JD
                                     </Avatar>
                                 }
                             >
