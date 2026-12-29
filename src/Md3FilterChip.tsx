@@ -134,6 +134,7 @@ export function Md3FilterChip({
                     border,
                     boxShadow:
                         elevated && !disabled ? theme.shadows[1] : 'none',
+                    fontFamily: theme.typography.fontFamily,
                     fontSize: '0.875rem',
                     fontWeight: 500,
                     lineHeight: 1.25,

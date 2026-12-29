@@ -208,6 +208,7 @@ export function Md3FabMenu({
                                     borderRadius: MD3_PILL_ANIMATABLE_RADIUS,
                                     backgroundColor: itemBg,
                                     color: itemFg,
+                                    fontFamily: theme.typography.fontFamily,
                                     fontSize: '0.9375rem',
                                     fontWeight: 500,
                                     whiteSpace: 'nowrap',

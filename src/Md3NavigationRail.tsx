@@ -872,6 +872,7 @@ export function Md3NavigationRailItem({
                     padding: 0,
                     borderRadius: 0,
                     textDecoration: 'none',
+                    fontFamily: theme.typography.fontFamily,
                     color: onSurfaceVariant,
                     transition: `min-height ${spatial}`,
                     '&:hover:not(.Mui-disabled) .Md3NavigationRailItem-indicator':
