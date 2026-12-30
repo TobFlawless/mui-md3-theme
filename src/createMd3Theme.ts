@@ -1491,6 +1491,12 @@ export function createMd3Theme({
                         borderRadius: MD3_SHAPE.small,
                         fontWeight: 500,
                         lineHeight: 1.25,
+                        // MUI gives chip avatars a grey text color for its own grey avatars; on the primary
+                        // background of ours it is hard to read. Primary and secondary chips set both colors.
+                        '&:not(.MuiChip-colorPrimary, .MuiChip-colorSecondary) .MuiChip-avatar.MuiAvatar-colorDefault':
+                            {
+                                color: colors.onPrimary,
+                            },
                     },
                     label: {
                         lineHeight: 1.25,

@@ -1,4 +1,5 @@
 import Avatar from '@mui/material/Avatar';
+import Chip from '@mui/material/Chip';
 import { ThemeProvider, getContrastRatio } from '@mui/material/styles';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -35,6 +36,38 @@ describe('Avatar', () => {
                     theme.palette.primary.contrastText,
                 ),
             ).toBeGreaterThanOrEqual(4.5);
+        });
+
+        it(`shows readable initials in every chip in ${mode} mode`, () => {
+            const theme = createMd3Theme({ mode, primaryColor: '#093a80' });
+            for (const variant of ['filled', 'outlined'] as const) {
+                for (const color of [
+                    'default',
+                    'primary',
+                    'secondary',
+                    'error',
+                    'warning',
+                    'info',
+                    'success',
+                ] as const) {
+                    render(
+                        <ThemeProvider theme={theme}>
+                            <Chip
+                                avatar={<Avatar>AB</Avatar>}
+                                color={color}
+                                label="Chip"
+                                variant={variant}
+                            />
+                        </ThemeProvider>,
+                    );
+                    const style = getComputedStyle(screen.getByText('AB'));
+                    expect(
+                        getContrastRatio(style.color, style.backgroundColor),
+                        `${variant} ${color}`,
+                    ).toBeGreaterThanOrEqual(4.5);
+                    cleanup();
+                }
+            }
         });
     }
 });
