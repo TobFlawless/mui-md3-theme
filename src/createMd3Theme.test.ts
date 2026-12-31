@@ -119,6 +119,29 @@ describe('MD3 theme utilities', () => {
         );
     });
 
+    it('lifts only bottom drawers above the on-screen keyboard', () => {
+        const theme = createMd3Theme({
+            mode: 'light',
+            primaryColor: '#093a80',
+        });
+        const paper = theme.components?.MuiDrawer?.styleOverrides
+            ?.paper as unknown as (props: {
+            ownerState: { anchor: string };
+        }) => Record<string, unknown>;
+        const keyboardOpen = 'html[data-tss-keyboard="open"] &';
+
+        expect(paper({ ownerState: { anchor: 'bottom' } })).toHaveProperty(
+            [keyboardOpen],
+            {
+                bottom: 'calc(100% - var(--tss-vv-top, 0px) - var(--tss-vv-height, 100%))',
+                maxHeight: 'var(--tss-vv-height, 100%)',
+            },
+        );
+        expect(paper({ ownerState: { anchor: 'left' } })).not.toHaveProperty([
+            keyboardOpen,
+        ]);
+    });
+
     it('uses animatable pill radii (not 9999px) on buttons and toggle buttons so press morphing interpolates smoothly', () => {
         const theme = createMd3Theme({
             mode: 'light',

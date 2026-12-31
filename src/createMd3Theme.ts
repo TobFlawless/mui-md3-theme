@@ -1074,8 +1074,8 @@ export function createMd3Theme({
             },
             MuiDialog: {
                 styleOverrides: {
-                    // While the on-screen keyboard is open, tobs-react-library (useKeyboardViewport) publishes the
-                    // visible area: the dialog layer shrinks to it, so the dialog stays centered in what is visible.
+                    // While the on-screen keyboard is open, useKeyboardViewport publishes the visible area:
+                    // the dialog layer shrinks to it, so the dialog stays centered in what is visible.
                     root: {
                         'html[data-tss-keyboard="open"] &': {
                             top: 'var(--tss-vv-top, 0px)',
@@ -1193,6 +1193,12 @@ export function createMd3Theme({
                                       borderTopLeftRadius: MD3_SHAPE.extraLarge,
                                       borderTopRightRadius:
                                           MD3_SHAPE.extraLarge,
+                                      // Sits on top of the on-screen keyboard (see useKeyboardViewport)
+                                      'html[data-tss-keyboard="open"] &': {
+                                          bottom: 'calc(100% - var(--tss-vv-top, 0px) - var(--tss-vv-height, 100%))',
+                                          maxHeight:
+                                              'var(--tss-vv-height, 100%)',
+                                      },
                                   }
                                 : {}),
                     }),

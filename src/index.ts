@@ -112,3 +112,4 @@ export {
     type Md3ShapeTokens,
     type Md3StatusSeeds,
 } from './md3Tokens.js';
+export { useKeyboardViewport } from './useKeyboardViewport.js';

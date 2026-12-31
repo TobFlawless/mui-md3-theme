@@ -120,7 +120,7 @@ function ColorRolesShowcase() {
                                 >
                                     <Typography
                                         variant="subtitle2"
-                                        fontWeight={600}
+                                        sx={{ fontWeight: 600 }}
                                     >
                                         {swatch.label}
                                     </Typography>
@@ -162,7 +162,7 @@ function ColorRolesShowcase() {
                                 >
                                     <Typography
                                         variant="subtitle2"
-                                        fontWeight={600}
+                                        sx={{ fontWeight: 600 }}
                                     >
                                         {swatch.label}
                                     </Typography>
